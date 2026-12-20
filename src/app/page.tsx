@@ -6,6 +6,8 @@ import { HeartBehindBrush } from "@/components/home/heart-behind-brush";
 import { JoinJourney } from "@/components/home/join-journey";
 import { getFeaturedArtworks } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const featured = await getFeaturedArtworks(6);
   return (

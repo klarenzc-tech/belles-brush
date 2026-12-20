@@ -1,9 +1,8 @@
 /**
  * Content types for Belle's Brush.
  *
- * These shapes are deliberately database-friendly so that, in Phase 2,
- * rows from Supabase tables (`artworks`, `posts`) can be mapped onto them
- * without touching any page or component.
+ * Supabase `bb_content` rows are mapped onto these public-facing shapes by
+ * src/lib/content.ts, so pages and components remain database-independent.
  */
 
 export type ArtworkCategory =
@@ -25,7 +24,7 @@ export type SceneVariant =
   | "evening-reflections"
   | "colour-study";
 
-/** A real photograph of a painting (Phase 2: Supabase Storage URL). */
+/** A real photograph of a painting, locally hosted or served by Supabase Storage. */
 export interface MediaImage {
   src: string;
   width: number;

@@ -5,6 +5,8 @@ import { PostCard } from "@/components/journey/post-card";
 import { DemoNotice } from "@/components/ui/demo-badge";
 import { getPosts } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "The Creative Journey",
   description: "Reflections, lessons and stories from the easel — the Belle's Brush journal.",

@@ -5,14 +5,12 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { ArtworkMedia } from "@/components/art/artwork-media";
 import { BrushDivider } from "@/components/ui/brush-divider";
 import { DemoNotice } from "@/components/ui/demo-badge";
-import { getAdjacentPosts, getPostBySlug, getPosts } from "@/lib/content";
+import { getAdjacentPosts, getPostBySlug } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return (await getPosts()).map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug((await params).slug);

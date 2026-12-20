@@ -7,10 +7,12 @@ import { ArtworkCard, categoryLabel } from "@/components/gallery/artwork-card";
 import { ButtonLink } from "@/components/ui/button";
 import { BrushDivider } from "@/components/ui/brush-divider";
 import { DemoNotice } from "@/components/ui/demo-badge";
-import { getArtworkBySlug, getArtworks, getRelatedArtworks } from "@/lib/content";
+import { getArtworkBySlug, getRelatedArtworks } from "@/lib/content";
 import type { Availability } from "@/types/content";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamic = "force-dynamic";
 
 const availabilityLabel: Record<Availability, string> = {
   available: "Available",
@@ -18,10 +20,6 @@ const availabilityLabel: Record<Availability, string> = {
   "not-for-sale": "Not for sale",
   "private-collection": "In a private collection",
 };
-
-export async function generateStaticParams() {
-  return (await getArtworks()).map((a) => ({ slug: a.slug }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const artwork = await getArtworkBySlug((await params).slug);

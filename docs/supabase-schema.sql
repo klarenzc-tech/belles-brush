@@ -1,4 +1,5 @@
--- Belle's Brush — starter schema for Phase 2 (NOT used in Version 1)
+-- LEGACY REFERENCE ONLY: this starter schema is not used by the curator dashboard.
+-- Use docs/supabase-admin-setup.sql for the active bb_content schema and RLS policies.
 -- Mirrors src/types/content.ts so src/lib/content.ts can switch to Supabase
 -- without changing any page.
 

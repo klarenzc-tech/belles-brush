@@ -123,6 +123,20 @@ To switch on delivery with [Resend](https://resend.com):
 
 To use a different provider, replace `sendContactEmail()` in `src/lib/email.ts`.
 
+## Curator dashboard and Supabase
+
+The private curator workflow lives at `/admin`. It supports email/password sign-in, gallery and journal entries, image uploads, drafts, publishing, featured artwork, and archiving. Database row-level security is the authority: signing in alone does not grant curator access.
+
+To connect a Supabase project:
+
+1. Run [`docs/supabase-admin-setup.sql`](./docs/supabase-admin-setup.sql) once in that project's SQL Editor.
+2. In Supabase Authentication, create a verified email/password user.
+3. Run the separate `bb_admins` insert shown at the bottom of the SQL file with that exact email.
+4. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from Supabase's Connect dialog. Never use a secret or service-role key in a `NEXT_PUBLIC_` variable.
+5. Restart the app and sign in at <http://localhost:3000/admin>.
+
+Published database records replace the demonstration records for their content type. If no artwork (or no journal entry) has been published yet, that section continues to show the clearly labelled demo content. Public content routes are rendered dynamically so newly published records and new slugs appear without a rebuild.
+
 ## Accessibility and performance
 
 - Keyboard-friendly throughout, with a skip link, visible focus outlines, `aria-current` navigation and an Escape-to-close mobile menu.
@@ -144,17 +158,13 @@ When the time comes:
 3. Under **Settings → Environment Variables**, add:
    - `NEXT_PUBLIC_SITE_URL`, set to the final address (for example `https://bellesbrush.com`). The sitemap, robots file and social previews use it.
    - the three `RESEND_*` / `CONTACT_*` variables, once email is ready.
+   - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the same Supabase project used by `/admin`.
 4. Deploy, then add the custom domain under **Settings → Domains**.
 5. Re-deploy after changing environment variables.
 
 ## Roadmap — designed in, not yet built
 
-**Phase 2: Content management (Supabase)**
-- The types in `src/types/content.ts` map directly onto `artworks` and `posts` tables. A starter schema is in [`docs/supabase-schema.sql`](./docs/supabase-schema.sql).
-- Replace the function bodies in `src/lib/content.ts` with Supabase queries. Pages stay untouched.
-- Add the Supabase Storage hostname to `images.remotePatterns` in `next.config.ts`.
-- An admin area would live under `src/app/(admin)/…` with Supabase Auth and role checks.
-- Once content is fetched at request time, add `loading.tsx` files (a ready-made `GalleryGridSkeleton` is exported from `src/components/gallery/gallery-grid.tsx`).
+**Phase 2: Content management (Supabase) - implemented.** See [`docs/supabase-admin-setup.sql`](./docs/supabase-admin-setup.sql) and the `/admin` dashboard. Public artwork and journal routes now read published records through `src/lib/content.ts`.
 
 **Phase 3: Commerce.** The optional `availability` field already exists. Prices, prints, variants, commissions and checkout would be added as new fields and routes.
 

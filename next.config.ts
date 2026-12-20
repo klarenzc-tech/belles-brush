@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseImagePattern = supabaseUrl
+  ? [{ protocol: "https" as const, hostname: new URL(supabaseUrl).hostname, pathname: "/storage/v1/object/public/bb-media/**" }]
+  : [];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Phase 2: add your Supabase Storage host here, e.g.
-    // remotePatterns: [{ protocol: "https", hostname: "<project>.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    remotePatterns: supabaseImagePattern,
   },
   poweredByHeader: false,
 };

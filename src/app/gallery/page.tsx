@@ -4,6 +4,8 @@ import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { DemoNotice } from "@/components/ui/demo-badge";
 import { getArtworks, getCategories } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Art Gallery",
   description: "Explore landscapes, mountains and forests, water and reflections, and creative explorations from Belle's Brush.",
